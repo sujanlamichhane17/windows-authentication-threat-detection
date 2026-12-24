@@ -1,0 +1,4 @@
+| inputlookup windows_auth_synthetic.csv
+| where Source_Network_Address="192.168.56.50" AND Account_Name="lab_admin" AND Computer="FILE-LAB-01"
+| sort 0 event_epoch
+| table timestamp RecordID EventCode Account_Name Source_Network_Address Computer LogonType Status SubStatus

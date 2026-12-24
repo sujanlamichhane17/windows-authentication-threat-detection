@@ -1,0 +1,37 @@
+{
+  "dataset": "synthetic",
+  "total_events": 126,
+  "successful_logons": 61,
+  "failed_logons": 65,
+  "threshold": 10,
+  "window_seconds": 300,
+  "alert_count": 2,
+  "alerts": [
+    {
+      "window_utc": "2026-12-24T10:10:00Z",
+      "source_ip": "192.168.56.50",
+      "account": "lab_admin",
+      "computer": "FILE-LAB-01",
+      "failed_attempts": 24,
+      "successes_in_window": 1,
+      "first_failure_utc": "2026-12-24T10:11:00Z",
+      "last_failure_utc": "2026-12-24T10:13:42Z",
+      "success_after_last_failure": "yes",
+      "last_later_success_utc": "2026-12-24T10:14:10Z"
+    },
+    {
+      "window_utc": "2026-12-24T10:20:00Z",
+      "source_ip": "192.168.56.60",
+      "account": "svc_backup",
+      "computer": "FILE-LAB-01",
+      "failed_attempts": 12,
+      "successes_in_window": 0,
+      "first_failure_utc": "2026-12-24T10:20:00Z",
+      "last_failure_utc": "2026-12-24T10:22:36Z",
+      "success_after_last_failure": "no",
+      "last_later_success_utc": ""
+    }
+  ],
+  "sha256": "31b37f022f312a0661e6fcc82a3c461d7b9b51c806ef8261a2a8302f11c30d60"
+}
+PASS: totals, alert cases, correlation and below-threshold control.

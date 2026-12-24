@@ -1,0 +1,12 @@
+| inputlookup windows_auth_synthetic.csv
+| eval _time=tonumber(event_epoch), EventCode=tonumber(EventCode), event_epoch=tonumber(event_epoch)
+| where tonumber(LogonType)=3 AND (EventCode=4624 OR EventCode=4625)
+| bin _time span=5m
+| stats count(eval(EventCode=4625)) AS failures count(eval(EventCode=4624)) AS successes
+    min(eval(if(EventCode=4625,event_epoch,null()))) AS first_failure
+    max(eval(if(EventCode=4625,event_epoch,null()))) AS last_failure
+    max(eval(if(EventCode=4624,event_epoch,null()))) AS last_success
+    BY _time Source_Network_Address Account_Name Computer
+| where failures>=10
+| eval later_success=if(isnotnull(last_success) AND last_success>last_failure,"yes","no")
+| sort _time

@@ -1,0 +1,7 @@
+| inputlookup windows_auth_synthetic.csv
+| eval _time=tonumber(event_epoch), EventCode=tonumber(EventCode)
+| where EventCode=4625 AND tonumber(LogonType)=3
+| bin _time span=5m
+| stats count AS failures BY _time Source_Network_Address Account_Name Computer
+| where failures>=10
+| sort _time

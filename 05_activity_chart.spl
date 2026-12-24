@@ -1,0 +1,3 @@
+| inputlookup windows_auth_synthetic.csv
+| eval _time=tonumber(event_epoch), EventCode=tonumber(EventCode)
+| timechart span=1m count BY EventCode

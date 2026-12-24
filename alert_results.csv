@@ -1,0 +1,3 @@
+window_utc,source_ip,account,computer,failed_attempts,successes_in_window,first_failure_utc,last_failure_utc,success_after_last_failure,last_later_success_utc
+2026-12-24T10:10:00Z,192.168.56.50,lab_admin,FILE-LAB-01,24,1,2026-12-24T10:11:00Z,2026-12-24T10:13:42Z,yes,2026-12-24T10:14:10Z
+2026-12-24T10:20:00Z,192.168.56.60,svc_backup,FILE-LAB-01,12,0,2026-12-24T10:20:00Z,2026-12-24T10:22:36Z,no,

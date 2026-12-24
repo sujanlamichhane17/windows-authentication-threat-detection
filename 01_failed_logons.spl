@@ -1,0 +1,4 @@
+| inputlookup windows_auth_synthetic.csv
+| where tonumber(EventCode)=4625
+| stats count AS failures BY Source_Network_Address
+| sort - failures
