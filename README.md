@@ -5,6 +5,8 @@ Synthetic dataset • Windows Security Event IDs 4624 / 4625 • Splunk SPL • 
 
 > **Evidence status:** This is a simulated, offline SOC case study with a reproducible dataset and independently executed Python validation. The SPL searches are provided for a future Splunk run; no real host, Windows VM, live attack, or Splunk execution is represented by these results.
 
+[Investigation report (PDF)](docs/SOC_Investigation_Report.pdf) · [Sample logs](data/windows_auth_synthetic.csv) · [Detection results](evidence/alert_results.csv) · [Learning guide](docs/LEARNING_GUIDE.md)
+
 ## Overview
 
 This project investigates repeated network authentication failures on a fictional Windows file server, `FILE-LAB-01`. It asks whether a concentrated failure pattern merits escalation, and whether a successful authentication follows the failures. It demonstrates how event filtering, aggregation, time windows and correlation support SOC triage.
@@ -53,6 +55,10 @@ python3 scripts/analyze.py
 Expected final line: `PASS: totals, alert cases, correlation and below-threshold control.`
 
 The analyser writes the JSON summary, candidate results and failure counts to `evidence/`. It checks expected counts and the below-threshold control. The supplied chart is derived from the same synthetic CSV; it is not a Splunk screenshot.
+
+### Optional: regenerate the chart
+
+If Matplotlib is available in your Python environment, run `python3 scripts/plot_evidence.py` to recreate the evidence chart. The two reference-analysis scripts above use only Python's standard library.
 
 ## Run the searches in Splunk (optional practice)
 
